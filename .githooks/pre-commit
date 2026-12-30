@@ -1,0 +1,9 @@
+#!/bin/sh
+# Blocks commits made directly to main.
+
+branch=$(git symbolic-ref --short HEAD)
+
+if [ "$branch" = "main" ]; then
+  echo "error: direct commits to 'main' are not allowed. Create a feature branch instead." >&2
+  exit 1
+fi

@@ -1,0 +1,20 @@
+#!/bin/sh
+# Rejects a mangled commit message: a subject line starting with '@', or
+# containing a stray "'@" — the signature of a PowerShell heredoc
+# (`@'...'@`) pasted into a POSIX shell instead of being consumed as one.
+
+subject=$(head -n 1 "$1")
+
+case "$subject" in
+  @*)
+    echo "error: commit message subject starts with '@' — looks like a mangled PowerShell heredoc." >&2
+    exit 1
+    ;;
+esac
+
+case "$subject" in
+  *"'@"*)
+    echo "error: commit message subject contains a stray \"'@\" — looks like a mangled PowerShell heredoc." >&2
+    exit 1
+    ;;
+esac
