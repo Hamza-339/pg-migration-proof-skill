@@ -14,6 +14,30 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
 
+## Label vocabulary
+
+The labels the engineering skills apply. This is the source of truth for their names, colours, and descriptions — create any that are missing with the exact values below so colours and wording don't drift across runs. A skill that needs a label should expect it to already exist; create it here rather than inventing one ad hoc.
+
+| Label | Colour | Description | Applied by |
+|---|---|---|---|
+| `ready-for-agent` | `0e8a16` | Spec is ready for an agent to implement | `/to-spec`, `/triage` |
+| `wayfinder:map` | `5319e7` | The wayfinder map issue (Notes / Decisions-so-far / Fog) | `/wayfinder` |
+| `wayfinder:research` | `1d76db` | Wayfinder child ticket: research | `/wayfinder` |
+| `wayfinder:prototype` | `1d76db` | Wayfinder child ticket: prototype | `/wayfinder` |
+| `wayfinder:grilling` | `1d76db` | Wayfinder child ticket: grilling | `/wayfinder` |
+| `wayfinder:task` | `1d76db` | Wayfinder child ticket: task | `/wayfinder` |
+
+Provision all of them at once (idempotent — `--force` updates an existing label to match):
+
+```sh
+gh label create "ready-for-agent"     --color 0e8a16 --description "Spec is ready for an agent to implement" --force
+gh label create "wayfinder:map"        --color 5319e7 --description "The wayfinder map issue (Notes / Decisions-so-far / Fog)" --force
+gh label create "wayfinder:research"   --color 1d76db --description "Wayfinder child ticket: research" --force
+gh label create "wayfinder:prototype"  --color 1d76db --description "Wayfinder child ticket: prototype" --force
+gh label create "wayfinder:grilling"   --color 1d76db --description "Wayfinder child ticket: grilling" --force
+gh label create "wayfinder:task"       --color 1d76db --description "Wayfinder child ticket: task" --force
+```
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_

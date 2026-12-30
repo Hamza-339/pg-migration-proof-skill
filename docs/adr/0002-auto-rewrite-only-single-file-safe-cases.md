@@ -1,6 +1,6 @@
 # Auto-rewrite only single-file-safe cases; explain the rest
 
-Each dangerous case is classified `single-file-safe` or `expand-contract`. Only `single-file-safe` cases (e.g. `CREATE INDEX` → `CREATE INDEX CONCURRENTLY`, constraint `NOT VALID` + `VALIDATE`) get an auto-generated `<name>.safe.sql` that the harness reruns to prove the fix. For `expand-contract` cases (column type change, `NOT NULL` backfill, volatile-default backfill, and the retry half of the lock-queue case) the skill reports BLOCKS and prints the staged expand-and-contract playbook instead of fabricating a single-file rewrite.
+Each dangerous case is classified `single-file-safe` or `expand-contract`. The numbered catalogue these cases refer to is [`docs/dangerous-cases.md`](../dangerous-cases.md). Only `single-file-safe` cases (e.g. `CREATE INDEX` → `CREATE INDEX CONCURRENTLY`, constraint `NOT VALID` + `VALIDATE`) get an auto-generated `<name>.safe.sql` that the harness reruns to prove the fix. For `expand-contract` cases (column type change, `NOT NULL` backfill, volatile-default backfill, and the retry half of the lock-queue case) the skill reports BLOCKS and prints the staged expand-and-contract playbook instead of fabricating a single-file rewrite.
 
 ## Why
 
