@@ -14,6 +14,24 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
 
+## Bulk ticket creation
+
+`/to-tickets` creates a set of interdependent issues in one run. GitHub's API is occasionally flaky (transient `TLS handshake timeout` on `gh issue create`), so a naive loop can leave a half-created set that's awkward to resume. Create the set with this pattern:
+
+- **Topological order.** Create blockers before the tickets they block, so each ticket's `blocked_by` edge can reference an issue number that already exists. Capture each returned number (`gh issue create … | grep -oE '[0-9]+$'`) and feed it into later tickets.
+- **Retry transient failures.** Wrap `gh issue create` in a 2–3 attempt retry with a short sleep; a single TLS/network blip shouldn't abort the batch.
+- **Stay idempotent.** Before creating, list existing titles (`gh issue list --state open --json title`) and skip any already present, so a re-run after a partial failure resumes rather than duplicates.
+
+**Blocking edges are native dependencies, not prose.** Record each ticket's dependencies with GitHub's native issue dependencies (the canonical form in **Blocking** under **Wayfinding operations**), so the frontier query can see them — a `## Blocked by` body section alone is invisible to tooling and makes every ticket look startable:
+
+```sh
+# child is blocked by blocker; issue_id is the BLOCKER's numeric database id
+blocker_id=$(gh api repos/<owner>/<repo>/issues/<blocker> --jq .id)
+gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=$blocker_id
+```
+
+A human-readable `## Blocked by` list may accompany the native edges, but the native edge is the source of truth.
+
 ## Label vocabulary
 
 The labels the engineering skills apply. This is the source of truth for their names, colours, and descriptions — create any that are missing with the exact values below so colours and wording don't drift across runs. A skill that needs a label should expect it to already exist; create it here rather than inventing one ad hoc.
